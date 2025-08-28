@@ -12,6 +12,7 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
+
     /**
      * The attributes that are mass assignable.
      *
@@ -21,6 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -45,4 +47,33 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+   
+    public function loansGiven()
+    {
+        return $this->hasMany(Loan::class, 'lender_id');
+    }
+
+    public function loansTaken()
+    {
+        return $this->hasMany(Loan::class, 'borrower_id');
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class, Loan::class);
+    }
+    
+    public function isLender() : bool
+    {
+        return $this->role === 'lender';
+    }
+
+    public function isBorrower() : bool
+    {
+        return $this->role === 'borrower';
+    }
+
+
+
 }
