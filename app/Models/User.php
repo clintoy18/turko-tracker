@@ -61,18 +61,25 @@ class User extends Authenticatable
 
     public function payments()
     {
-        return $this->hasMany(Payment::class, Loan::class);
+        return $this->hasMany(Payment::class, 'user_id'); // or appropriate foreign key
     }
     
-    public function isLender() : bool
+    public function isLender(): bool
     {
         return $this->role === 'lender';
     }
 
-    public function isBorrower() : bool
+    public function isBorrower(): bool
     {
         return $this->role === 'borrower';
     }
+
+    // Optional: if you plan to add admin later
+    // public function isAdmin(): bool
+    // {
+    //     return $this->role === 'admin';
+    // }
+
 
 
 
